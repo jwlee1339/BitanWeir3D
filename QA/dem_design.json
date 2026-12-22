@@ -1,0 +1,102 @@
+{
+  "original_sha256": "a3afa08515149379ed2a2aaa637e2c1adf8b32d82c710fcbb2071689b0b66e8a",
+  "grid_size_m": 5,
+  "cells": 78961,
+  "changed": 398,
+  "unchanged": 78563,
+  "outside_tie_in_changed": 0,
+  "raised": 0,
+  "tie_in_limit_m": 20.0,
+  "clearance_m": 0.05,
+  "corner_allowance_m": 0.15,
+  "peak": {
+    "E_m": 303965.0,
+    "N_m": 2761615.0,
+    "raw_m": 15.84,
+    "revised_m": 6.184,
+    "cut_m": 9.656
+  },
+  "notes": [
+    "WP1–WP2 rigid alignment, vertical datum unverified.",
+    "Finished surface clearance and transition are display assumptions.",
+    "D-117 last rows take precedence over the conflicting profiles.",
+    "Tetrapod bases and platform outlines follow the provisional GLB."
+  ],
+  "zone_controls": {
+    "堰體": {
+      "points": 975,
+      "max_original_minus_control_m": 6.2302,
+      "min_revised_clearance_m": 0.05
+    },
+    "FG-5": {
+      "points": 67,
+      "max_original_minus_control_m": 1.8917,
+      "min_revised_clearance_m": 0.0544
+    },
+    "護床塊 Core": {
+      "points": 779,
+      "max_original_minus_control_m": 0.8037,
+      "min_revised_clearance_m": 0.4955
+    },
+    "護床塊 Left": {
+      "points": 122,
+      "max_original_minus_control_m": 0.0707,
+      "min_revised_clearance_m": 0.5373
+    },
+    "護床塊 Right": {
+      "points": 87,
+      "max_original_minus_control_m": -0.1419,
+      "min_revised_clearance_m": 0.5553
+    },
+    "護床填縫": {
+      "points": 5038,
+      "max_original_minus_control_m": 1.3211,
+      "min_revised_clearance_m": 0.05
+    },
+    "鼎塊支承": {
+      "points": 121,
+      "max_original_minus_control_m": 7.6447,
+      "min_revised_clearance_m": 0.05
+    },
+    "魚道 A1": {
+      "points": 40,
+      "max_original_minus_control_m": -2.341,
+      "min_revised_clearance_m": 2.3736
+    },
+    "魚道 B1": {
+      "points": 36,
+      "max_original_minus_control_m": -0.0238,
+      "min_revised_clearance_m": 0.05
+    },
+    "魚道 C": {
+      "points": 67,
+      "max_original_minus_control_m": 3.2544,
+      "min_revised_clearance_m": 0.05
+    },
+    "魚道 B2": {
+      "points": 43,
+      "max_original_minus_control_m": 3.1574,
+      "min_revised_clearance_m": 0.0651
+    },
+    "魚道 A2": {
+      "points": 55,
+      "max_original_minus_control_m": 4.5276,
+      "min_revised_clearance_m": 0.05
+    },
+    "魚道側出口": {
+      "points": 14,
+      "max_original_minus_control_m": 4.0486,
+      "min_revised_clearance_m": 0.05
+    },
+    "魚道端牆": {
+      "points": 26,
+      "max_original_minus_control_m": 1.6652,
+      "min_revised_clearance_m": 1.2698
+    },
+    "觀魚平台": {
+      "points": 94,
+      "max_original_minus_control_m": 0.2076,
+      "min_revised_clearance_m": 0.0843
+    }
+  }
+}

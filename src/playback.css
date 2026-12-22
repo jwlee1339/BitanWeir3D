@@ -1,0 +1,76 @@
+#workbench{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{min-height:0}
+.tag.reference{background:#ffcf89;color:#603914}
+.tag.reference:before,.tag.reference:after{background:#ffcf89}
+#cycle{display:grid;grid-template-columns:1.22fr 1fr 1.13fr;background:#fff;border-top:1px solid #c6d8d6;padding:16px 0;box-shadow:0 -4px 16px #28484406;z-index:1;font-variant-numeric:tabular-nums}
+#cycle[hidden],#reportPair[hidden]{display:none}
+#cycle>div{min-width:0;padding:0 clamp(16px,1.7vw,32px)}
+#cycle>div+div{border-left:1px solid var(--line)}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#cycle h2{margin:0;line-height:1.45;font-size:16px;letter-spacing:.025em}
+#phase,#stamp,#sectionPanel span,.ends{font-size:12px;color:var(--muted)}
+#phase{margin-right:auto}
+#percent{color:var(--sea);font-weight:700}
+#scrub{display:block;height:19px;margin:9px 0 2px;accent-color:var(--sea)}
+.ends b{font-weight:600;color:var(--ink)}
+.transportBtns{display:flex;align-items:center;gap:8px;margin-top:12px}
+.transportBtns button,.transportBtns select{height:36px;padding:0 10px;font-size:13px}
+.transportBtns button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#playGate{min-width:110px;background:var(--sea);border-color:var(--sea);color:white}
+#playGate:hover{background:#045b59}
+#rewind{padding:0 8px}
+.transportBtns label{margin-left:auto;white-space:nowrap}
+#stamp{background:#e8f4f2;color:#12625e;border-radius:4px;padding:1px 7px}
+#stamp.estimated{color:#895020;background:#fff1dc}
+#readings{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.numbers{display:flex;align-items:end;justify-content:space-between;font-size:13px;color:var(--muted);line-height:1.2;white-space:nowrap}
+.numbers span{display:block;font-size:12px;margin-bottom:5px}
+.numbers strong{font-size:clamp(20px,1.65vw,29px);font-weight:600;color:var(--ink)}
+.numbers #liveStage{color:var(--sea)}
+#availability{border-top:1px solid var(--line);padding-top:9px;font-size:12px;color:#606f71;white-space:nowrap}
+#availability span:before{content:'';display:inline-block;vertical-align:2px;border-radius:50%;width:7px;height:7px;margin-right:6px;background:#b2bfbd}
+#availability span.wet{color:var(--sea);font-weight:600}
+#availability span.wet:before{background:#089783}
+#gateSection{height:104px;margin-top:6px;border-radius:5px;overflow:hidden;background:#f4f8f7}
+#backToReport{width:100%;margin-bottom:10px;font-size:13px;color:var(--sea)}
+@media(max-width:1220px) and (min-width:701px){
+ #cycle{grid-template-columns:minmax(294px,1.08fr) 1fr;padding:12px 0}
+ #cycle>div{padding:0 14px}
+ #readings{grid-column:1/-1;grid-row:2;flex-direction:row;align-items:center;border-left:0!important;border-top:1px solid var(--line);margin:10px 14px 0;padding:9px 0 0!important}
+ #readings h2{display:none}
+ .numbers{gap:17px;margin-right:auto;font-size:12px}
+ .numbers strong{font-size:17px}
+ .numbers span{display:inline;margin-right:6px}
+ #availability{border-top:0;padding-top:0}
+ #gateSection{height:96px}
+}
+@media(max-width:1020px) and (min-width:701px){
+ #cycle{grid-template-columns:1fr}
+ #transport{grid-column:1;grid-row:1}
+ #readings{grid-column:1;grid-row:2}
+ #sectionPanel{display:none}
+ #availability{display:none}
+ .numbers{flex:1;gap:5px}
+}
+@media(min-width:701px) and (max-height:650px){
+ #cycle{padding:8px 0}
+ #gateSection{height:88px}
+ .transportBtns{margin-top:6px}
+ #scrub{margin:4px 0 0}
+ #stage nav{top:8px}
+ #stage .tools,#stage #hint{bottom:8px}
+}
+@media(max-width:700px){
+ #workbench{display:block}
+ #stage{height:53dvh;min-height:315px}
+ #cycle{display:block;border-bottom:1px solid var(--line);padding:13px 0 4px}
+ #cycle>div{padding:0 15px}
+ #cycle>div+div{border-left:0;border-top:1px solid var(--line);margin:12px 15px 0;padding:10px 0 0}
+ #readings{gap:7px}
+ #availability{border-top:0;padding-top:0}
+ #scrub{margin-top:6px}
+ #gateSection{height:105px}
+ .transportBtns{margin-top:8px}
+ .transportBtns button,.transportBtns select{padding:0 7px}
+ #playGate{min-width:100px}
+}

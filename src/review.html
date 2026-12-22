@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碧潭堰｜倒伏過程與三維水流</title>
+<style>
+*{box-sizing:border-box}body{--ink:#173d40;--muted:#597071;--line:#d9e2df;--sea:#076f6d;--off:#edf3f2;margin:0;color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft JhengHei",sans-serif;background:#fff}button,select{cursor:pointer;color:inherit;font:inherit;font-weight:600;border-radius:6px;border:1px solid var(--line);background:white;padding:7px 12px;transition:.16s}button:hover,select:hover{background:var(--off);border-color:#89abaa}button:focus-visible,select:focus-visible{outline:3px solid #df9c4c}button.active,button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}header{height:70px;padding:0 24px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:16px}h1{margin:0;font-size:21px;letter-spacing:.05em}header span{color:var(--muted);font-weight:500;font-size:14px;padding-left:16px;margin-left:13px;border-left:1px solid var(--line)}header svg{color:var(--sea)}main{height:calc(100dvh - 70px);display:grid;grid-template-columns:minmax(0,1fr) 304px}#stage{position:relative;overflow:hidden;min-height:370px;background:radial-gradient(ellipse at center,#f9fbfa,#e6eeec 90%)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}nav{position:absolute;top:19px;left:20px;display:flex;gap:5px;flex-wrap:wrap;right:20px;pointer-events:none}nav button{pointer-events:all}nav button,.tools button{font-size:13px;background:#ffffffed;box-shadow:0 1px 2px #1235;border-color:transparent}.tools{display:flex;gap:5px;position:absolute;bottom:22px;right:20px}.tools button{min-width:38px;padding:6px 9px;font-size:16px}#hint{position:absolute;bottom:23px;left:20px;font-size:12px;color:#486164;pointer-events:none}.ruler{border:solid #326262;border-width:0 1.5px 2px;height:7px;width:70px;margin:3px 0 10px}aside{overflow:auto;border-left:1px solid var(--line);padding:0 20px 20px}section{padding:17px 0;border-top:1px solid var(--line)}section:first-child{border:0}h2{font-size:16px;letter-spacing:.04em;margin:0 0 10px}.row{display:flex;align-items:center;justify-content:space-between;gap:6px}.row>*{flex:1}.row button{font-size:13px;padding:6px 7px}.eyebrow{color:var(--sea);font:600 11px/1.6 'Segoe UI',sans-serif;letter-spacing:.15em;margin-bottom:5px}#title{font-size:21px;margin:0 0 3px}p{margin:5px 0;font-size:13px;color:var(--muted);line-height:1.75}#facts{margin-top:13px}.fact{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:5px 0}.fact b,output{font-family:Consolas,'Microsoft JhengHei',monospace;font-size:14px}#layers{display:grid;grid-template-columns:1fr 1fr;gap:8px 4px;margin:7px 0 12px}label{cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px}input{accent-color:var(--sea);cursor:pointer;margin:0}input[type=checkbox]{width:16px;height:16px}.slider{margin:14px 0;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}input[type=range]{width:100%}#gateSel{width:100%;padding:7px 9px;font-size:13px}#angle{font-size:14px;color:var(--sea);min-height:21px;font-weight:bold}.fine{font-size:12px;color:var(--muted);margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:13px}#tags{position:absolute;inset:0;pointer-events:none}.tag{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;color:white;background:#153c41ed;border-radius:4px;padding:4px 9px;font-size:12px;font-weight:600;letter-spacing:.04em;box-shadow:0 2px 7px #172a2c20}.tag:after{content:'';width:1px;background:#153c41;position:absolute;left:50%;top:100%;height:var(--stem)}.tag:before{position:absolute;content:'';width:5px;height:5px;background:#153c41;border:1px solid white;border-radius:50%;left:calc(50% - 3px);top:calc(100% + var(--stem) - 3px)}
+#fallback{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}#status{position:absolute;top:75px;left:20px;font-weight:bold;background:#fffc;padding:8px 14px}#status:empty{display:none}
+@media(max-width:870px){main{grid-template-columns:minmax(0,1fr) 260px}aside{padding:0 14px}.tools{bottom:55px}#hint{bottom:13px}header{padding:0 14px;gap:9px}nav{gap:4px;left:12px;top:12px}nav button{padding:6px 8px}}
+@media(max-width:700px){main{display:block;height:auto}header{height:58px}h1{font-size:18px}header span{display:none}#stage{height:56dvh}aside{border:0;padding:0 18px}#hint{font-size:11px;left:12px;bottom:10px}.tools{bottom:34px;right:10px}.tag{font-size:10px;padding:3px 4px}}
+#hint{background:#f5f9f8c9;padding:5px 10px;border-radius:5px}
+@media(max-width:700px){#hint{padding:2px 4px}}
+#pick{position:absolute;right:20px;bottom:82px;background:#fff;padding:11px 38px 11px 14px;border-radius:7px;border-left:4px solid #c87328;box-shadow:0 4px 20px #183c4330;font-size:13px;max-width:calc(100% - 40px)}
+#pick small{display:block;color:#577074}
+#xyz{color:#076f6d;font-weight:600;font-variant-numeric:tabular-nums}
+#dismiss{position:absolute;right:6px;top:6px;padding:0 6px;border:0;font-size:18px}
+#point{position:absolute;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:#d96510;box-shadow:0 0 0 2px white,0 1px 6px #0007;pointer-events:none}
+@media(max-width:870px){#pick{right:10px;bottom:104px;font-size:12px}}
+@media(max-width:700px){#pick{bottom:83px}#hint span.extra{display:none}}
+#flowPanel{background:#f1f8f7;border:1px solid #cee2df;border-radius:10px;padding:13px;margin:14px 0 10px}
+#flowPanel h2{margin:0}
+#flowPanel .line{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#flowPanel select{width:100%;padding:7px;font-size:13px;margin:10px 0 11px}
+#flowPanel input[type=range]{margin:9px 0 4px}
+#flowPanel .fine{margin:5px 0 0}
+#flowPanel output{font-size:13px;color:#075d5b;font-weight:bold}
+#flowPanel #reportFlow{margin:0 0 8px}
+#reportPair{margin-bottom:12px}
+#reportPair button{padding:6px 3px;white-space:nowrap}
+#basis{line-height:1.62}
+#comparison{margin:3px 0 10px}
+#comparison table{border-collapse:collapse;font-size:12px;width:100%;font-variant-numeric:tabular-nums;margin:8px 0}
+#comparison th,#comparison td{padding:4px 3px;text-align:center;border-bottom:1px solid #d6e6e3}
+#comparison th:first-child{text-align:left;color:var(--muted);font-weight:normal}
+#comparison button{font-size:12px;white-space:nowrap;padding:4px 8px;width:100%}
+#comparison[data-case="5"] td:nth-child(2),#comparison[data-case="6"] td:nth-child(3){background:#d9efea;color:#045d58;font-weight:700}
+#comparison button[aria-pressed="true"]{background:var(--sea);color:white;border-color:var(--sea)}
+#comparison label{font-size:12px;margin-top:6px}
+#comparison label[hidden],#caseFlag[hidden]{display:none}
+#lineLabel i{width:19px;height:3px;background:#eea02b}
+#caseFlag{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;border-radius:7px;background:#153c41ef;color:white;font-size:13px;padding:9px 14px;box-shadow:0 2px 8px #1233;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+#caseFlag b{color:#aaf5e2}
+#caseFlag span{border-left:1px solid #ffffff55;padding-left:10px}
+@media(max-width:1100px){#caseFlag span{display:none}}
+@media(max-width:700px){#caseFlag{bottom:41px;left:12px;transform:none;padding:7px 9px}}
+#terrainPanel{padding:12px 0}
+#terrainPanel label:first-child{font-weight:600;color:var(--ink)}
+#terrainPanel .line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#terrainPanel label{font-size:12px}
+#terrainPanel .fine{line-height:1.55;margin-top:6px}
+#terrainPanel input:disabled{cursor:default}
+#terrainPanel label:has(input:disabled){opacity:.55}
+#routes{min-height:3.2em}
+#checkTable{width:100%;margin:10px 0 4px;border-collapse:collapse;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#checkTable caption{text-align:left;font-weight:600;margin-bottom:4px}
+#checkTable th,#checkTable td{padding:3px 1px;text-align:right;border-bottom:1px solid var(--line)}
+#checkTable th{color:var(--muted);font-weight:500}
+#checkTable tr>:first-child{text-align:left}
+#checkTable td:last-child{font-weight:700;color:var(--sea)}
+#checkTable td.below:last-child{color:#a04816;background:#fff3df}
+.probe{display:inline-grid;place-items:center;background:#254d52;border-radius:50%;width:16px;height:16px;font:600 11px/1 "Segoe UI",sans-serif;color:#fff}
+#tags .probe{position:absolute;transform:translate(-50%,-50%);width:19px;height:19px;box-shadow:0 0 0 2px #fff,0 1px 6px #1228}
+#tags .probe.below{background:#a04816}
+#routes{font-size:12px;color:#165652;line-height:1.6;margin-top:4px}
+#pauseFlow,#waterToggle{font-size:13px;padding:7px 11px;white-space:nowrap}
+#pauseFlow{margin-left:auto}
+button:disabled{opacity:.48;cursor:default}
+aside section{padding:13px 0}
+@media(max-width:970px){header span{display:none}}
+@media(max-width:700px){header{gap:5px;padding:0 9px}header svg{display:none}#pauseFlow,#waterToggle{font-size:12px;padding:7px 6px}#flowPanel{margin-top:10px;padding:10px 12px}}
+@@PLAYER_CSS@@
+</style>
+</head>
+<body>
+<header><svg width="38" height="34" viewBox="0 0 38 34" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 21V8h34v13M10 8v12m9-12v12m9-12v12M1 25q5-4 9 0t9 0t9 0t9 0M1 30q5-4 9 0t9 0t9 0t9 0"/></svg>
+<h1>碧潭堰<span>新店溪　／　地形與水流示意</span></h1>
+<button id="pauseFlow">暫停水紋</button><button id="waterToggle" aria-pressed="true">顯示水流</button></header>
+<main>
+<div id="workbench">
+<div id="stage">
+<canvas aria-label="碧潭堰三維構造物"></canvas>
+<img id="fallback" alt="Blender 全景備用圖" hidden>
+<div id="tags"></div>
+<nav id="nav"></nav>
+<div id="caseFlag" hidden><b id="caseNow"></b><span id="caseToe"></span></div>
+<div id="hint"><span id="distance"></span><div class="ruler"></div>點選查高程　·　拖曳旋轉　·　滾輪縮放<span class="extra">　·　右鍵平移</span></div>
+<div class="tools"><button id="out" aria-label="縮小">−</button><button id="in" aria-label="放大">＋</button><button id="home" title="重設此視角">復位</button></div>
+<div id="status">正在載入本機模型…</div>
+<div id="point" hidden></div>
+<div id="pick" hidden aria-live="polite"><button id="dismiss" aria-label="關閉高程資訊">×</button><b id="partId"></b><small id="sheet"></small><div id="xyz"></div><small id="pickNote"></small></div>
+</div>
+<section id="cycle" aria-label="倒伏過程" hidden>
+ <div id="transport">
+  <div class="spread"><h2>倒伏過程</h2><span id="phase"></span><output id="percent" for="scrub"></output></div>
+  <input type="range" min="0" max="1000" step="1" value="0" id="scrub" aria-label="倒伏進度">
+  <div class="spread ends"><span>抬升 40°　<b id="startEL"></b></span><span>全倒 0°　<b id="endEL"></b></span></div>
+  <div class="transportBtns">
+   <button id="playGate"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M3 1L15 8L3 15Z"/></svg><span id="playText">播放倒伏</span></button>
+   <button id="rewind" title="回到抬升起點" aria-label="回到抬升起點"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3V9H9M3.3 8A7 7 0 1 1 4 14"/></svg></button>
+   <select id="rate" aria-label="倒伏播放速度" title="倒伏播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+   <label><input id="loop" type="checkbox">循環</label>
+  </div>
+ </div>
+ <div id="readings">
+  <div class="spread"><h2>堰前水位</h2><span id="stamp"></span></div>
+  <div class="numbers">
+    <div><span>水位 EL</span><strong id="liveStage"></strong> m</div>
+    <div><span>下降量</span><strong id="drop"></strong> m</div>
+    <div><span>五門仰角</span><strong id="liveAngle"></strong>°</div>
+  </div>
+  <div class="spread" id="availability"><span id="fixedState"></span><span id="fishState"></span></div>
+ </div>
+ <div id="sectionPanel">
+  <div class="spread"><h2>排洪門縱剖面</h2><span>上游 → 下游</span></div>
+  <div id="gateSection"></div>
+ </div>
+</section>
+</div>
+<aside>
+<section id="flowPanel">
+<div class="line"><h2>水流示意</h2><span class="fine">未計算三維流場</span></div>
+<select id="scenario" aria-label="水流情境"><option value="report">倒伏演示 · 報告試算</option><option value="narrow">規劃常水位 · 右岸放流</option><option value="design">設計蓄水 · EL 13.50 m</option><option value="lower">水位核對 · EL 12.00 m</option><option value="still">水位核對 · EL 12.50 m</option><option value="all">全門放倒 · 全堰溢流示意</option><option value="manual" disabled>自訂水位與門角</option></select>
+<button id="backToReport" hidden>回到倒伏演示</button>
+<div id="reportPair">
+<select id="reportFlow" aria-label="報告入流情境"></select>
+<div id="comparison" hidden>
+ <label><input id="alternate" type="checkbox" checked>每輪交替播放平時 5、6</label>
+ <table aria-label="同門角水位及斷面平均流速">
+  <thead><tr><th>同門角比較</th><th><button id="case5" title="保留門角，切換到平時 5">平時 5</button></th><th><button id="case6" title="保留門角，切換到平時 6">平時 6</button></th></tr></thead>
+  <tbody>
+   <tr><th>堰前 EL</th><td id="h5"></td><td id="h6"></td></tr>
+   <tr><th>護床末端 EL</th><td id="toe5"></td><td id="toe6"></td></tr>
+   <tr><th>5532 EL</th><td id="near5"></td><td id="near6"></td></tr>
+   <tr><th>5131 EL</th><td id="far5"></td><td id="far6"></td></tr>
+   <tr><th>5532 均速</th><td id="vn5"></td><td id="vn6"></td></tr>
+   <tr><th>5131 均速</th><td id="vf5"></td><td id="vf6"></td></tr>
+  </tbody>
+ </table>
+ <p class="fine">高程 m · 均速 m/s。點欄名可在相同進度換組。各組尾水按定量流推估，倒伏期間固定。</p>
+ <label id="lineLabel"><input id="otherLine" type="checkbox" checked><i></i><span id="otherText"></span></label>
+</div>
+<div class="row"><button id="pairUp">抬升約 40°</button><button id="pairDown">全倒 0°</button></div>
+</div>
+<div class="line"><label for="head">堰前水位</label><output id="headValue" for="head"></output></div>
+<input id="head" type="range" min="11.50" max="13.78" value="13.15" step="0.01">
+<div id="routes" aria-live="polite"></div>
+<p class="fine" id="basis"></p>
+<p class="fine">各孔分流未知，水紋僅示意流向與相對快慢。</p>
+</section>
+<section id="terrainPanel">
+ <div class="line">
+  <label><input type="checkbox" id="terrain" checked>5 m DEM · 斷面修整</label>
+  <label><input type="checkbox" id="contours" checked>2 m 等高線</label>
+ </div>
+ <table id="checkTable" hidden>
+  <caption>河床與水面高程比較（m）</caption>
+  <thead><tr><th>位置</th><th>地形</th><th>水面</th><th>差值</th></tr></thead>
+  <tbody>
+   <tr><td><span class="probe">A</span> 堰前 40 m</td><td id="landA"></td><td id="levelA"></td><td id="diffA"></td></tr>
+   <tr><td><span class="probe">B</span> 護床後 4 m</td><td id="landB"></td><td id="levelB"></td><td id="diffB"></td></tr>
+   <tr><td><span class="probe">C</span> 5532 深槽</td><td id="landC"></td><td id="levelC"></td><td id="diffC"></td></tr>
+  </tbody>
+ </table>
+ <p id="terrainNote" class="fine"></p>
+</section>
+<section><div class="eyebrow" id="source"></div><h2 id="title"></h2><p id="desc"></p><div id="facts"></div></section>
+<section><h2>構件顯示</h2><div id="layers"></div><div class="row"><button id="all">全部顯示</button><button id="labels" aria-pressed="true">標註</button></div></section>
+<section><h2>倒伏閘門</h2><select id="gateSel" aria-label="選取閘門"><option value="0">五門同步</option></select>
+<div class="slider"><span>放倒</span><input type="range" id="tilt" min="0" max="60" value="60" step="1" aria-label="門板仰角"><span>立起</span></div>
+<div class="row"><button id="down">0°</button><button id="mid">30°</button><button id="up">60°</button></div>
+<div class="fine">門板仰角（相對水平）</div><div id="angle"></div>
+<p class="fine">切換門角可檢查通水位置。自訂時水位與門角各自獨立，未套用現場操作紀錄。</p></section>
+<section><details><summary>水位來源與適用範圍</summary>
+<p>新北市水利局《碧潭堰操作規則編制》修正三版（2022 年 8 月）表 3-2 至 3-4，列出平時方案 1～6 的總入流與斷面 24.2 堰前水位。僅用於示意，非現場調度指令。</p>
+<p>依附圖 2-2 左側起點，中央四門及右岸 6 m 門均抬升約 40°。五門同期等速放倒為演示假設。兩端為定量流試算，中間角度及水位按進度線性內插。1× 播放長度為 16 秒，報告未提供實際歷時或變量流歷線。</p>
+<p>水面高於 EL 13.50 m 時示意固定堰越流，高於 EL 12.50 m 時示意魚道進水。動畫未計算水量平衡、下游傳遞時間或殘水退去過程。</p>
+<p>2019 年工作計畫書第 39～40 頁列魚道規劃流量約 0.7 m³/s、上游常水位 EL 13.40 m。水利局《碧潭堰基本資料》表 3-1 列設計常水位 EL 13.50 m，魚道上游端 EL 12.50 m。</p>
+<p>市府啟用新聞中的 12～12.5 m 待核對觀測位置與基準。以設計高程試放時，未高於魚道上游端就不顯示重力入流。超過墩頂、淹沒式洪流或輸砂不在本版範圍。</p>
+</details></section>
+<section><details><summary>圖說差異與簡化範圍</summary>
+<p>中央護床末兩排依 D-117 取 EL 5.80、6.00 m。D-102、104 剖面為 6.20、6.40 m。D-101 遠端另列的孤立護床塊暫未納入。</p>
+<p>鼎塊、平台、右岸導牆、液壓機構及鉸座局部尺寸為估讀或簡化。魚道隔牆按平面排列，標高依剖面。未建橋梁與樁基。</p>
+<p>地形採 bitan_5m_channel.tif。保留堰區設計挖降，分段套用 P02 上游 RS 6092、5691 和下游 RS 5532、5131。護床工至下游斷面間的收束、右岸匯流及堰前銜接為示意。測期、垂直基準與實際水深待核。</p>
+<p>報告情境中，堰前與吊橋下游分別取表 3-3、3-4 斷面 24.2、25，按倒伏進度內插，再依距離平方根銜接兩處水位。其他情境採水平上游水面。</p>
+<p>平時 5、6 的下游邊界取 P02 尼莎試算 RS 5131 漲水段的流量與水位內插值。以主槽糙率 0.035，沿一維模型 12 道斷面及修整後 DEM 15 道輔助斷面推算至護床末端，依地形連通顯示。各組假設下游流量等於入流量，未模擬放倒瞬間的蓄水釋放、魚道回水與局部射流。其餘情境保留示意尾水 EL 5.41 m。</p>
+<p>依 2019 年 11 月設計圖建模。長度及高程單位均為公尺。模型供設計核對，未經竣工測量驗證。</p></details></section>
+</aside>
+</main>
+<!-- @@LICENSE@@ -->
+<script type="module">
+@@WATER@@
+const $=id=>document.getElementById(id), canvas=document.querySelector('canvas');
+const glb="@@GLB@@";
+const presets=[
+['全景','碧潭堰全景','A-003  /  D-105','從下游望向堰體。右岸魚道在畫面左側，沿堰軸依序可見調節門、固定堰與中央倒伏門。',[['圖面配置寬','216 m'],['9 孔合計淨寬','181 m'],['固定堰頂','EL 13.50 m']],[107,6,-23],[.46,.93,-1],234,110],
+['俯視','分孔配置','D-101  /  B-002','上游在下，水流向上。由左岸至右岸依序為兩孔固定堰、四孔排洪門、兩孔固定堰、調節門及魚道。',[['主體含墩','201 m'],['魚道及平台配置帶','15 m'],['墩寬 × 數量','2 m × 10']],[108,7,-27.5],[0,10000,1],232,82],
+['上游','上游迎水面','D-102  /  B-001','從上游看向下游，右岸在右。立起時門頂與固定堰頂齊平，破浪板高出門頂約 0.50 m。',[['底檻','EL 11.50 m'],['立起門頂','EL 13.50 m']],[108,9,-15],[.08,.31,1],232,75],
+['固定堰','固定堰與消能池','D-102  /  D-104  /  D-106','左岸兩孔，圓弧堰頂後接 1V：2H 斜面。射檻齒位於坡腳，消能池下游接斜升尾檻。',[['左岸兩孔','25 / 23 m'],['右岸兩孔','23 / 24 m'],['池底與尾檻 EL','8.15 / 9.20 m']],[27,10,-11],[-.43,.94,-1],63,39],
+['倒伏門','中央倒伏門','D-102  /  B-003–004','每孔設一片鋼閘板、背梁與破浪板。下方可調整單門或全部門位，放倒時板頂往下游移動。',[['淨寬 × 數量','20 m × 4'],['面板寬','19.76 m'],['門高','2.00 m']],[64,11,-7.3],[-.44,.70,-1],31,22],
+['調節門','右岸調節門 FG-5','D-103  /  B-005–006','窄門位於魚道旁。導槽向下游延伸，槽底自 EL 8.15 m 緩降至 EL 6.60 m。',[['孔淨寬','6 m'],['面板寬','5.76 m'],['全槽長','52 m']],[196,10,-10],[-.48,1.2,-1],35,27],
+['魚道','右岸折返魚道','D-110–112  /  LS-005','三列水路連成五段，經四次折返後由側面接入下游。可關閉墩牆檢查末端開口。',[['渠道淨寬','2.00 m'],['豎槽寬','0.30 m'],['上、下端底 EL','12.50 / 4.44 m']],[205,8,-26.5],[-1,1.5,-.35],65,38],
+['護床工','下游護床工','D-117  /  D-118','中央採交錯排列，兩側接小塊及既有鼎塊。最後兩排高程採分塊平面圖，待核對竣工資料。',[['中央大塊及收邊','214 格'],['兩翼小塊','67 格'],['中央保護段長','35 m']],[98,6,-34],[.22,1.45,-1],142,70]];
+const parts={fixed:'固定堰',spill:'倒伏堰座',gate:'鋼閘門',pier:'墩牆',fish:'魚道與平台',bed:'護床工'};
+const CHANNEL=presets.length;
+presets.push(['上下游河道','河道與控制斷面','P02  /  N · Reach 1','水流由左向右。RS 6092 以上沿用吊橋下游水位，RS 5131 以下的平時 5、6 依後續斷面推估。水面延伸至地形邊界，隱藏水流後標示斷面槽底。',[['格網間距','5 m'],['上游斷面','6092、5691'],['下游斷面','5532、5131']],[65,9,-47],[1,1.43,0],1210,365]);
+const SIDE=presets.length;
+presets.push(['單孔側視','排洪門 FG-1 側視','D-102  /  B-003','單獨顯示第一孔。水流由左向右，橘色虛線代表倒伏演示的起始水位。水舌下緣為示意。',[['排洪門淨寬','20 m'],['底檻高程','EL 11.50 m'],['轉軸高程','EL 11.22 m']],[69.4,11.5,-5.7],[1,.14,-.21],19.5,8.5]);
+const TILT=[60,60,60,60,60];
+const $s=$('stage');
+function caption(i){
+ const p=presets[i]; $('source').textContent=p[2]; $('title').textContent=p[1];$('desc').textContent=p[3];
+ $('facts').innerHTML=p[4].map(r=>'<div class="fact"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+}
+caption(0);
+try {
+const makeModule=code=>URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+const core=makeModule(atob("@@CORE@@"));
+const T=await import(makeModule(atob("@@THREE@@").replaceAll('./three.core.min.js',core)));
+const V=T.Vector3, scene=new T.Scene(), cam=new T.OrthographicCamera(-100,100,75,-75,.1,1500);
+const ren=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;
+const light=new T.DirectionalLight(0xfff3df,2.17);
+light.castShadow=true;light.shadow.mapSize.set(2048,2048);light.shadow.bias=-.00018;light.shadow.normalBias=.045;
+scene.add(light,light.target,new T.HemisphereLight(0xf5faff,0xc9d7e0,1.69));
+const floor=new T.Mesh(new T.PlaneGeometry(1400,1400),new T.ShadowMaterial({opacity:.17}));
+floor.rotation.x=-Math.PI/2;floor.position.y=1.1;floor.receiveShadow=true;scene.add(floor);
+// This lightweight reader uses the checked Blender GLB layout with uncompressed, non-interleaved accessors.
+const buf=Uint8Array.from(atob(glb),v=>v.charCodeAt(0)).buffer,n=new DataView(buf).getUint32(12,true);
+const json=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,n)));
+function attr(a) {
+ const t=json.accessors[a],v=json.bufferViews[t.bufferView],k={SCALAR:1,VEC3:3,VEC2:2,VEC4:4}[t.type];
+ const type={5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[t.componentType];
+ return new T.BufferAttribute(new type(buf,28+n+(v.byteOffset||0)+(t.byteOffset||0),t.count*k),k);
+}
+const mats=json.materials.map(m=>{const p=m.pbrMetallicRoughness;return new T.MeshStandardMaterial({color:new T.Color().fromArray(p.baseColorFactor),metalness:Math.min(p.metallicFactor||0,.24),roughness:p.roughnessFactor??.7,side:T.FrontSide})});
+const named={},nodes=json.nodes.map(item=>{
+ let ob;
+ if(item.mesh!==undefined) {
+  const p=json.meshes[item.mesh].primitives[0],geom=new T.BufferGeometry();
+  geom.setAttribute('position',attr(p.attributes.POSITION));geom.setAttribute('normal',attr(p.attributes.NORMAL));geom.setIndex(attr(p.indices));
+  ob=new T.Mesh(geom,mats[p.material]);ob.castShadow=ob.receiveShadow=true;
+ }else ob=new T.Group();
+ ob.name=item.name;named[item.name]=ob;ob.userData=item.extras||{};
+ if(item.translation)ob.position.fromArray(item.translation);
+ if(item.rotation)ob.quaternion.fromArray(item.rotation);
+ if(item.scale)ob.scale.fromArray(item.scale);
+ return ob;
+});
+json.nodes.forEach((p,i)=>(p.children||[]).forEach(j=>nodes[i].add(nodes[j])));
+json.scenes[0].nodes.forEach(i=>scene.add(nodes[i]));
+const water=createWater(T,scene);
+const sideWater=createSideWater(T,scene);
+const reach=createReach(T,scene,water,@@DEM_GRID@@,
+  new Float32Array(Uint8Array.from(atob('@@DEM_EL@@'),c=>c.charCodeAt(0)).buffer));
+let playing=true,waterOn=true,stage=13.15,last=0,model;
+ren.shadowMap.autoUpdate=false;
+
+let preset=0,focused=1,yaw,pitch,span,center=new V(),W,H,labels=true,zoom=1;
+const gateX=[64,86,108,130,196];
+const enabled=Object.fromEntries(Object.keys(parts).map(k=>[k,true]));
+let dirty=false;
+function request(){if(!dirty){dirty=true;requestAnimationFrame(draw)}}
+function draw(animated=false){
+ dirty=false;if(animated!==true||!terrainPick)clearPick();ren.shadowMap.needsUpdate=true;
+ const radius=Math.min(130,Math.max(25,span*.58));
+ Object.assign(light.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:2,far:620});light.shadow.camera.updateProjectionMatrix();
+ light.target.position.copy(center);light.position.copy(center).add(new V(-155,205,-62));
+ cam.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(430).add(center);
+ cam.lookAt(center);cam.left=-span/2;cam.right=span/2;cam.top=span*H/(2*W);cam.bottom=-cam.top;cam.updateProjectionMatrix();
+ ren.render(scene,cam);
+ const m=[.1,.2,.5,1,2,5,10,20,50,100].filter(x=>W*x/span<110).pop()||.1;
+ $('distance').textContent=m+' m';document.querySelector('.ruler').style.width=(W*m/span)+'px';
+ const wrap=$('tags');wrap.textContent='';
+ if(!labels)return;
+ if((preset===0||preset===1)&&!$('checkTable').hidden){
+   for(const p of reach.compare(model)){
+     const q=new V(p.x,Math.max(p.ground,p.level??p.ground),-p.y).project(cam);
+     const marker=document.createElement('span');
+     marker.className='probe'+(p.level!==null&&p.ground>p.level?' below':'');
+     marker.textContent=p.id;
+     marker.style.left=(q.x+1)*W/2+'px';marker.style.top=(1-q.y)*H/2+'px';
+     wrap.appendChild(marker);
+   }
+ }
+ const leaf=(k,title='FG-'+k)=>[title,...named['FG-'+k+'.Skin'].getWorldPosition(new V()).toArray(),'gate'];
+ const levelTag=waterOn?[[`堰前 EL ${stage.toFixed(2)} m`,151,stage,8,'pool']]:[];
+ const overview=[['固定堰',31,13,-5,'fixed'],leaf(2,'FG-1～4'),['護床工',105,6,-45,'bed'],leaf(5),['魚道',205,9,-33,'fish'],...levelTag];
+ const plan=[['25 m',14.5,14,-3,'fixed'],['23 m',40.5,14,-3,'fixed'],...TILT.map((_,k)=>['FG-'+(k+1),[64,86,108,130,196][k],14,-3,'gate']),['23 m',153.5,14,-3,'fixed'],['24 m',179,14,-3,'fixed'],['魚道',205,10,-38,'fish'],['下游',106,7,-50,'bed']];
+ const gx=gateX[focused-1];
+ const sideLabels=()=>{
+   const g=gateControl(TILT[0]);
+   return [[`FG-1  ·  ${TILT[0].toFixed(1)}°`,73.9,Math.max(11.33,g.el),-g.y,'gate'],
+     ...(waterOn?[[`堰前 EL ${stage.toFixed(2)} m`,73.95,stage,1.2,'pool']]:[]),
+     ...(waterOn&&enabled.spill&&$('scenario').value==='report'?
+       [[`起始 EL ${frame.start.toFixed(2)} m`,74,frame.start,-2.05,'initial']]:[]),
+     ['消能池',73,8.85,-14.1,'spill']];
+ };
+ const here=preset===SIDE?sideLabels():preset===CHANNEL?!reach.ground.visible?[]:Object.entries(reach.sections).map(([id,p])=>{
+   const [x,y,z]=p.low_xyz_m;
+   const h=waterOn?reach.level(x,y,stage):z;
+   return ['RS '+id+(waterOn?' · EL ':' · 槽底 ')+h.toFixed(2)+' m',x,h,-y,'section'];
+ }):[
+ overview,plan,overview,
+ [['固定堰頂',18,13.5,-1.51,'fixed'],['射檻',39,9.65,-12.8,'fixed'],['尾檻',22,9.2,-19.5,'fixed']],
+ [leaf(focused),['消能池',gx+1,8.15,-14.4,'spill'],['圓頭墩',gx-11,12,-17,'pier']],
+ [leaf(5),['調節槽',196,8.15,-17,'spill'],['魚道',202,11.8,-13,'fish']],
+ [['上游端',202,12.5,-.5,'fish'],['折返池',205,8.5,-41,'fish'],['觀魚平台',211,12,-17,'fish'],['下游端',202,4.44,-52,'fish']],
+ [['3 m 護床塊',98,6.6,-33,'bed'],['1.5 m 護床塊',50,6.8,-27,'bed'],['鼎塊',162,6.8,-25,'bed']]][preset];
+ const used=[];
+ for(const [title,x,y,z,k] of here){
+  if(enabled[k]===false)continue;
+  const pt=new V(x,y,z).project(cam),l=(pt.x+1)*W/2,t=(1-pt.y)*H/2;
+  let h= Math.max(23,Math.min(65,H*.085));
+  if(t<125)h=24;
+  const margin=['pool','initial','section'].includes(k)?69:28;
+  if(l<margin||l>W-margin||t>H-12||t<h+86||used.some(([a,b])=>Math.abs(a-l)<(margin===69?118:72)&&Math.abs(b-t)<66))continue;
+  used.push([l,t]);const el=document.createElement('div');el.className='tag';el.textContent=title;
+  if(k==='initial')el.classList.add('reference');
+  el.style.cssText='left:'+l+'px;top:'+(t-h)+'px;--stem:'+h+'px';wrap.appendChild(el);
+ }
+}
+function fit(){const p=presets[preset];const pad=waterOn?[175,112,91][preset]:0;
+ span=Math.max(p[7]+(waterOn&&preset===0?15:0),(pad||p[8])*W/H)/zoom;request()}
+function resize(){W=$s.clientWidth;H=$s.clientHeight;ren.setSize(W,H,false);fit()}
+function view(i,k=i===4?1:i===5?5:0){
+ const changeSlice=(preset===SIDE)!==(i===SIDE);
+ preset=i;const p=presets[i];caption(i);center.fromArray(p[5]);const d=new V(...p[6]).normalize();
+ if(i===0)center.set(109,10,-28);
+ if(i===4){focused=k||focused;center.x=gateX[focused-1];$('title').textContent+=' FG-'+focused}
+ yaw=Math.atan2(d.x,d.z);pitch=Math.asin(d.y);zoom=1;
+ [...$('nav').children].forEach((b,j)=>b.classList.toggle('active',i===j));
+ $('gateSel').value=k;
+ if(changeSlice){rebuildSurface(false);show()}else if(model)syncVisibility();
+ track();fit()
+}
+for(const [i,p] of presets.entries()){
+ const btn=document.createElement('button');btn.textContent=p[0];btn.onclick=()=>view(i);$('nav').appendChild(btn)
+}
+for(let j=1;j<=5;j++)$('gateSel').add(new Option('FG-'+j+'　'+(j===5?'調節門 · 6 m':'排洪門 · 20 m'),j));
+function track(){
+ const k=Number($('gateSel').value),a=k?[TILT[k-1]]:TILT;
+ const angleText=v=>+v.toFixed(1)+'°';
+ $('tilt').value=a[0];$('angle').textContent=a.every(v=>v===a[0])?angleText(a[0]):a.map(angleText).join(' / ');
+}
+const rods=nodes.filter(x=>x.userData.joint);
+function tilt(v,dynamic=false){
+ const sel=Number($('gateSel').value);
+ if(typeof v==='number')manual();
+ TILT.forEach((_,i)=>{
+  if(Array.isArray(v))TILT[i]=v[i];
+  else if(!sel||sel===i+1)TILT[i]=v;
+  named['FG-'+(i+1)+'.Pivot'].rotation.x=T.MathUtils.degToRad(TILT[i]);
+ });
+ scene.updateMatrixWorld(true);
+ for(const rod of rods){
+  const dir=named[rod.userData.joint].getWorldPosition(new V()).sub(rod.position);
+  rod.scale.z=dir.length();
+  rod.quaternion.setFromUnitVectors(new V(0,0,-1),dir.normalize());
+ }
+ track();refreshWater(dynamic)
+}
+function syncVisibility(){
+ water.setVisible(enabled,waterOn);
+ sideWater.visible(preset===SIDE&&waterOn&&enabled.spill,$('scenario').value==='report'?frame?.start:null);
+ const active=$('terrain').checked&&preset!==SIDE;
+ const idx=$('scenario').value==='report'?Number($('reportFlow').value):-1;
+ reach.sync(active,waterOn,model,idx,preset===CHANNEL&&$('otherLine').checked);
+ showComparison(idx,active);
+ floor.visible=!active;
+ $('terrain').disabled=preset===SIDE;
+ $('contours').disabled=!active;
+ reach.contours.value=$('contours').checked?1:0;
+ $('checkTable').hidden=!active||!waterOn;
+ if(active&&waterOn){
+   for(const {id,level,ground} of reach.compare(model)){
+     const delta=level===null?null:level-ground;
+     const fields={land:ground.toFixed(2),level:level===null?'—':level.toFixed(2),
+       diff:delta===null?'—':(delta>=0?'+':'−')+Math.abs(delta).toFixed(2)};
+     for(const [key,value] of Object.entries(fields)){
+       const cell=$(key+id);
+       if(cell.textContent!==value)cell.textContent=value;
+     }
+     $('diff'+id).classList.toggle('below',delta!==null&&delta<0);
+   }
+ }
+ const note=preset===SIDE?'單孔側視隱藏地形，以便觀察閘板與水舌。':
+   !active?'目前只顯示模型，勾選斷面修整可套回地形。':
+   !waterOn?'點選岸坡或構件可查高程。水下地形仍待實測。':
+   reach.outlet.estimated?'A、B 在第三孔中心線。B、C 採推估尾水。差值為水面減河床，實際水深待測。':
+   'A、B 位於第三孔中心線。B、C 採示意尾水 EL 5.41 m。';
+ if($('terrainNote').textContent!==note)$('terrainNote').textContent=note;
+}
+function rebuildSurface(dynamic){
+ // Replace the old rectangular pool and vertical cut faces, keeping the pier caps.
+ const visibleModel=preset===SIDE?sideWater.slice(model):!$('terrain').checked?model:
+   {strips:model.strips.filter(s=>s.name!=='Pool'&&!s.options.edge)};
+ water.rebuild(visibleModel,dynamic);
+ syncVisibility();
+}
+$('terrain').onchange=()=>{rebuildSurface(false);request()};
+$('contours').onchange=()=>{syncVisibility();request()};
+function refreshWater(dynamic=false){
+ model=waterGeometry(stage,TILT);
+ rebuildSurface(dynamic);
+ $('headValue').textContent='EL '+stage.toFixed(2)+' m';
+ const key=$('scenario').value;
+ const report=key==='report';
+ $('reportPair').hidden=!report;
+ $('backToReport').hidden=report&&waterOn;
+ $('cycle').hidden=!report||!waterOn;
+ if(report)displayFrame();
+ const notes={
+   report:'報告表 3-2～3-4，斷面 24.2、25。假設五門同步放倒，依進度內插起訖水位。演示長度 16 秒，實際歷時未知。',
+   narrow:'2019 年規劃魚道流量約 0.70 m³/s。右岸門 50° 為示意假設。',
+   design:'設計常水位與堰頂齊平，五門立起時僅示意魚道通水。',
+   lower:'以市府新聞數值試放。低於魚道上游端 EL 12.50 m，請核對高程基準。',
+   still:'以市府新聞數值試放。水面剛到魚道上游端，入流水深為零。',
+   all:'水位自行假設，五門放倒。未模擬颱洪或輸砂。',
+   manual:'水位與門角已手動修改，未重算水位或分流。'
+ };
+ $('basis').textContent=notes[key];
+ const fixed=model.wet.filter(n=>n.startsWith('FW')).length;
+ const routes=[...(fixed?['固定堰 '+fixed+' 孔']:[]),...model.wet.filter(n=>n.startsWith('FG')), ...(stage>12.5?['魚道']:[])];
+ const message=!waterOn?'乾床檢視，水面已隱藏':routes.length?'通水　'+routes.join('、'):'未越堰，魚道無入流';
+ if($('routes').textContent!==message)$('routes').textContent=message;
+ // Draw the gate labels and the section on the same frame as the readouts.
+ if(dynamic)draw(true);else request()
+}
+function controls(){
+ $('waterToggle').setAttribute('aria-pressed',String(waterOn));
+ $('waterToggle').textContent=waterOn?'隱藏水流':'顯示水流';
+ $('pauseFlow').disabled=!waterOn;
+ $('pauseFlow').textContent=playing?'暫停水紋':'播放水紋';
+ $('head').disabled=!waterOn;
+ last=0;
+}
+@@PLAYBACK@@
+$('gateSel').onchange=()=>{const k=Number($('gateSel').value);if(k)view(k===5?5:4,k);else track()};
+$('tilt').oninput=e=>tilt(+e.target.value);
+['down','mid','up'].forEach((k,i)=>$(k).onclick=()=>tilt(i*30));
+function show(){
+ for(const node of nodes)node.visible=enabled[node.userData.part]!==false&&
+   (preset!==SIDE||!node.isMesh||node.name.startsWith('FG-1.'));
+ syncVisibility();request()
+}
+for(const [k,name] of Object.entries(parts)){
+ const el=document.createElement('label');el.innerHTML='<input type="checkbox" checked id="'+k+'">'+name;
+ el.firstChild.onchange=e=>{enabled[k]=e.target.checked;show()};
+ $('layers').appendChild(el)
+}
+$('all').onclick=()=>{for(const k of Object.keys(enabled))enabled[k]=$(k).checked=true;show()};
+$('labels').onclick=()=>{labels=!labels;$('labels').setAttribute('aria-pressed',String(labels));request()};
+$('home').onclick=()=>view(preset,Number($('gateSel').value));
+function scale(k){zoom=Math.min(80,Math.max(.42,zoom*k));fit()}
+$('in').onclick=()=>scale(1.3);$('out').onclick=()=>scale(1/1.3);
+const pointers=new Map();
+const ray=new T.Raycaster(),solids=nodes.filter(n=>n.isMesh);
+let start=null,terrainPick=false;
+function clearPick(){terrainPick=false;$('pick').hidden=$('point').hidden=true}
+$('dismiss').onclick=clearPick;
+function inspect(e){
+ clearPick();
+ const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ ray.setFromCamera(new T.Vector2(2*x/r.width-1,1-2*y/r.height),cam);
+ const targets=solids.filter(n=>n.visible&&enabled[n.userData.part]);
+ if(reach.ground.visible)targets.push(reach.ground);
+ const hit=ray.intersectObjects(targets,false)[0];
+ if(!hit)return;
+ const p=hit.point,d=hit.object.userData;
+ terrainPick=hit.object===reach.ground;
+ $('partId').textContent=terrainPick?'5 m DEM · 斷面修整':parts[d.part]+'　'+hit.object.name;
+ const [easting,northing]=reach.frame.world(p.x,-p.z);
+ $('sheet').textContent=terrainPick?'E '+easting.toFixed(1)+'　N '+northing.toFixed(1)+' m（推定）':d.drawing;
+ $('pickNote').textContent=terrainPick?'局部座標，單位 m。地形三角面內插，不含水面。':'局部座標，單位 m。高程取自構件表面。';
+$('xyz').textContent='X '+p.x.toFixed(2)+'　Y '+(-p.z).toFixed(2)+'　EL '+p.y.toFixed(2);
+ $('point').style.cssText='left:'+x+'px;top:'+y+'px';
+ $('pick').style.bottom=y>H-190?'auto':'';
+ $('pick').style.top=y>H-190?'100px':'auto';
+ $('pick').hidden=$('point').hidden=false;
+}
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);start=e.button===0&&pointers.size===1?[e.clientX,e.clientY]:null};
+canvas.onpointermove=e=>{
+ const last=pointers.get(e.pointerId);if(!last)return;
+ const x=e.clientX,y=e.clientY,dx=x-last[0],dy=y-last[1];
+ if(start&&Math.hypot(x-start[0],y-start[1])<=4)return;
+ start=null;
+ if(pointers.size===2){
+  const q=[...pointers.entries()].find(([k,v])=>k!==e.pointerId)[1];
+  scale(Math.hypot(x-q[0],y-q[1])/Math.max(.1,Math.hypot(last[0]-q[0],last[1]-q[1])))
+ }else if(e.buttons!==1||e.shiftKey){
+  center.addScaledVector(new V().setFromMatrixColumn(cam.matrixWorld,0),-dx*span/W);
+  center.addScaledVector(new V().setFromMatrixColumn(cam.matrixWorld,1),dy*span/W)
+ }else{yaw-=dx*.007;pitch=Math.min(1.5707,Math.max(.03,pitch+dy*.007))}
+ pointers.set(e.pointerId,[x,y]);request()
+};
+canvas.onpointerup=e=>{if(start&&pointers.size===1)inspect(e);start=null;pointers.delete(e.pointerId)};
+canvas.onlostpointercapture=canvas.onpointercancel=e=>{start=null;pointers.delete(e.pointerId)};
+canvas.addEventListener('wheel',e=>{e.preventDefault();scale(Math.exp(-.001*e.deltaY))},{passive:false});
+new ResizeObserver(resize).observe($s);resize();view(CHANNEL);scenario();draw();$('status').textContent='';
+running=true;hold=1.6;displayFrame();
+requestAnimationFrame(tick);
+window.review={nodes:nodes.length,TILT,named,view,water,get model(){return model}};
+}catch(e){
+ console.error(e);$('fallback').src="data:image/png;base64,@@FALLBACK@@";$('fallback').hidden=false;
+ $('status').textContent='目前顯示靜態圖。請使用支援 WebGL 2 的瀏覽器。';
+ document.querySelectorAll('button,input,select').forEach(b=>b.disabled=true)
+}
+</script></body></html>

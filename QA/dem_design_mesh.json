@@ -1,0 +1,692 @@
+{
+  "sample_step_m": 0.05,
+  "tolerance_m": 0.0001,
+  "method": "Topmost GLB face at local XY cell centres vs Three.js terrain triangles. Positive clearance means terrain below surface. Excludes buried faces and features between samples.",
+  "surfaces": {
+    "Bed.Core": {
+      "samples": 768120,
+      "raw": {
+        "covered": 211519,
+        "min_clearance_m": -0.81221,
+        "worst_local_xy_m": [
+          116.725,
+          50.375
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.49087,
+        "worst_local_xy_m": [
+          138.675,
+          48.775
+        ]
+      }
+    },
+    "Bed.Grout": {
+      "samples": 558364,
+      "raw": {
+        "covered": 343342,
+        "min_clearance_m": -1.31967,
+        "worst_local_xy_m": [
+          102.125,
+          51.175
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.05032,
+        "worst_local_xy_m": [
+          85.275,
+          51.175
+        ]
+      }
+    },
+    "Bed.Left": {
+      "samples": 33300,
+      "raw": {
+        "covered": 305,
+        "min_clearance_m": -0.07485,
+        "worst_local_xy_m": [
+          42.175,
+          33.325
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.52597,
+        "worst_local_xy_m": [
+          42.175,
+          33.775
+        ]
+      }
+    },
+    "Bed.Left.Support": {
+      "samples": 128212,
+      "raw": {
+        "covered": 128212,
+        "min_clearance_m": -7.64015,
+        "worst_local_xy_m": [
+          2.525,
+          31.475
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.04379,
+        "worst_local_xy_m": [
+          2.525,
+          20.025
+        ]
+      }
+    },
+    "Bed.Left.Tetrapods": {
+      "samples": 54178,
+      "raw": {
+        "covered": 47276,
+        "min_clearance_m": -7.04116,
+        "worst_local_xy_m": [
+          2.725,
+          26.625
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.24126,
+        "worst_local_xy_m": [
+          12.875,
+          26.025
+        ]
+      }
+    },
+    "Bed.Right": {
+      "samples": 27000,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 0.12958,
+        "worst_local_xy_m": [
+          148.175,
+          30.025
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.54658,
+        "worst_local_xy_m": [
+          149.325,
+          33.775
+        ]
+      }
+    },
+    "Bed.Right.Support": {
+      "samples": 105930,
+      "raw": {
+        "covered": 105930,
+        "min_clearance_m": -0.85842,
+        "worst_local_xy_m": [
+          188.525,
+          20.025
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.04357,
+        "worst_local_xy_m": [
+          157.425,
+          20.025
+        ]
+      }
+    },
+    "Bed.Right.Tetrapods": {
+      "samples": 44490,
+      "raw": {
+        "covered": 7932,
+        "min_clearance_m": -0.62689,
+        "worst_local_xy_m": [
+          189.575,
+          20.975
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.24468,
+        "worst_local_xy_m": [
+          180.625,
+          26.025
+        ]
+      }
+    },
+    "FG-1.Body": {
+      "samples": 136032,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 0.41404,
+        "worst_local_xy_m": [
+          70.525,
+          12.275
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.41404,
+        "worst_local_xy_m": [
+          70.525,
+          12.275
+        ]
+      }
+    },
+    "FG-2.Body": {
+      "samples": 136032,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 0.60136,
+        "worst_local_xy_m": [
+          91.175,
+          12.025
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.60136,
+        "worst_local_xy_m": [
+          91.175,
+          12.025
+        ]
+      }
+    },
+    "FG-3.Body": {
+      "samples": 136032,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 1.09989,
+        "worst_local_xy_m": [
+          117.975,
+          15.975
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 1.164,
+        "worst_local_xy_m": [
+          101.475,
+          12.575
+        ]
+      }
+    },
+    "FG-4.Body": {
+      "samples": 136032,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 0.90706,
+        "worst_local_xy_m": [
+          127.525,
+          12.075
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.90706,
+        "worst_local_xy_m": [
+          127.525,
+          12.075
+        ]
+      }
+    },
+    "FG-5.Body": {
+      "samples": 117802,
+      "raw": {
+        "covered": 40116,
+        "min_clearance_m": -1.01916,
+        "worst_local_xy_m": [
+          198.975,
+          38.075
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.09742,
+        "worst_local_xy_m": [
+          193.025,
+          42.075
+        ]
+      }
+    },
+    "Fish.Bedding.A1": {
+      "samples": 13314,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 2.34849,
+        "worst_local_xy_m": [
+          203.425,
+          0.025
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 2.38084,
+        "worst_local_xy_m": [
+          203.425,
+          0.025
+        ]
+      }
+    },
+    "Fish.Bedding.A2": {
+      "samples": 19748,
+      "raw": {
+        "covered": 19748,
+        "min_clearance_m": -4.37164,
+        "worst_local_xy_m": [
+          203.475,
+          40.125
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.07219,
+        "worst_local_xy_m": [
+          203.475,
+          53.475
+        ]
+      }
+    },
+    "Fish.Bedding.B1": {
+      "samples": 13350,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 0.03544,
+        "worst_local_xy_m": [
+          204.375,
+          0.525
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.0613,
+        "worst_local_xy_m": [
+          204.375,
+          0.525
+        ]
+      }
+    },
+    "Fish.Bedding.B2": {
+      "samples": 12825,
+      "raw": {
+        "covered": 12825,
+        "min_clearance_m": -3.003,
+        "worst_local_xy_m": [
+          205.975,
+          37.975
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.11056,
+        "worst_local_xy_m": [
+          205.825,
+          22.125
+        ]
+      }
+    },
+    "Fish.Bedding.C": {
+      "samples": 25812,
+      "raw": {
+        "covered": 14547,
+        "min_clearance_m": -3.25195,
+        "worst_local_xy_m": [
+          207.775,
+          38.975
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.15766,
+        "worst_local_xy_m": [
+          208.325,
+          0.625
+        ]
+      }
+    },
+    "Fish.Deck.01": {
+      "samples": 9982,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 2.10467,
+        "worst_local_xy_m": [
+          213.075,
+          6.475
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 2.10654,
+        "worst_local_xy_m": [
+          213.075,
+          6.475
+        ]
+      }
+    },
+    "Fish.Deck.02": {
+      "samples": 7530,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 2.0825,
+        "worst_local_xy_m": [
+          213.125,
+          6.825
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 2.08417,
+        "worst_local_xy_m": [
+          213.125,
+          6.825
+        ]
+      }
+    },
+    "Fish.Deck.03": {
+      "samples": 73231,
+      "raw": {
+        "covered": 2289,
+        "min_clearance_m": -0.21401,
+        "worst_local_xy_m": [
+          215.475,
+          44.525
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 1.13482,
+        "worst_local_xy_m": [
+          215.475,
+          44.975
+        ]
+      }
+    },
+    "Fish.Deck.04": {
+      "samples": 14546,
+      "raw": {
+        "covered": 2485,
+        "min_clearance_m": -0.20098,
+        "worst_local_xy_m": [
+          215.525,
+          45.325
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.07841,
+        "worst_local_xy_m": [
+          215.675,
+          47.725
+        ]
+      }
+    },
+    "Fish.Link.A1_B1": {
+      "samples": 86,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 3.37056,
+        "worst_local_xy_m": [
+          203.975,
+          21.025
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 4.96957,
+        "worst_local_xy_m": [
+          203.975,
+          21.025
+        ]
+      }
+    },
+    "Fish.Link.B1_C": {
+      "samples": 86,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 0.16952,
+        "worst_local_xy_m": [
+          206.475,
+          0.725
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.19094,
+        "worst_local_xy_m": [
+          206.475,
+          0.725
+        ]
+      }
+    },
+    "Fish.Link.B2_A2": {
+      "samples": 86,
+      "raw": {
+        "covered": 86,
+        "min_clearance_m": -1.42869,
+        "worst_local_xy_m": [
+          203.975,
+          22.025
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.12656,
+        "worst_local_xy_m": [
+          203.525,
+          22.225
+        ]
+      }
+    },
+    "Fish.Link.C_B2": {
+      "samples": 86,
+      "raw": {
+        "covered": 86,
+        "min_clearance_m": -2.56814,
+        "worst_local_xy_m": [
+          206.475,
+          41.225
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 2.17592,
+        "worst_local_xy_m": [
+          206.025,
+          41.525
+        ]
+      }
+    },
+    "Fish.Link.Outlet": {
+      "samples": 86,
+      "raw": {
+        "covered": 86,
+        "min_clearance_m": -2.87445,
+        "worst_local_xy_m": [
+          201.475,
+          52.725
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.10915,
+        "worst_local_xy_m": [
+          201.025,
+          53.275
+        ]
+      }
+    },
+    "Fish.Slot": {
+      "samples": 24777,
+      "raw": {
+        "covered": 12677,
+        "min_clearance_m": -4.22224,
+        "worst_local_xy_m": [
+          203.275,
+          40.575
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.13032,
+        "worst_local_xy_m": [
+          203.275,
+          32.575
+        ]
+      }
+    },
+    "Fish.Turn": {
+      "samples": 168,
+      "raw": {
+        "covered": 63,
+        "min_clearance_m": -1.69784,
+        "worst_local_xy_m": [
+          208.475,
+          41.675
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 1.35811,
+        "worst_local_xy_m": [
+          204.325,
+          0.525
+        ]
+      }
+    },
+    "Fish.Wall": {
+      "samples": 39400,
+      "raw": {
+        "covered": 16572,
+        "min_clearance_m": -2.73681,
+        "worst_local_xy_m": [
+          203.975,
+          53.075
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 1.27492,
+        "worst_local_xy_m": [
+          204.025,
+          0.025
+        ]
+      }
+    },
+    "FW-1.Body": {
+      "samples": 190400,
+      "raw": {
+        "covered": 87721,
+        "min_clearance_m": -4.93872,
+        "worst_local_xy_m": [
+          2.025,
+          15.975
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.10083,
+        "worst_local_xy_m": [
+          13.575,
+          13.125
+        ]
+      }
+    },
+    "FW-2.Body": {
+      "samples": 174400,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 0.36879,
+        "worst_local_xy_m": [
+          39.525,
+          13.075
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.36879,
+        "worst_local_xy_m": [
+          39.525,
+          13.075
+        ]
+      }
+    },
+    "FW-3.Body": {
+      "samples": 174400,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 0.83797,
+        "worst_local_xy_m": [
+          143.525,
+          12.575
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.83797,
+        "worst_local_xy_m": [
+          143.525,
+          12.575
+        ]
+      }
+    },
+    "FW-4.Body": {
+      "samples": 182400,
+      "raw": {
+        "covered": 0,
+        "min_clearance_m": 0.80747,
+        "worst_local_xy_m": [
+          190.975,
+          12.875
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 0.80747,
+        "worst_local_xy_m": [
+          190.975,
+          12.875
+        ]
+      }
+    },
+    "Piers": {
+      "samples": 207840,
+      "raw": {
+        "covered": 8691,
+        "min_clearance_m": -2.37218,
+        "worst_local_xy_m": [
+          0.025,
+          19.175
+        ]
+      },
+      "design": {
+        "covered": 0,
+        "min_clearance_m": 2.19048,
+        "worst_local_xy_m": [
+          191.025,
+          41.025
+        ]
+      }
+    }
+  },
+  "sha256": {
+    "Bitan_Weir.glb": "b159d0f7ec9e83a074e6706048cdc2b9934477355c463b2208d36fd016b13a14",
+    "bitan_5m_inferred_3826.tif": "a3afa08515149379ed2a2aaa637e2c1adf8b32d82c710fcbb2071689b0b66e8a",
+    "bitan_5m_design.tif": "7b0b25436fb63378795fe0f151ca80b8af60d8284235d903409591019126f5ac"
+  },
+  "axis": [
+    [
+      303976.5604,
+      2761588.4085
+    ],
+    [
+      304181.5214,
+      2761645.7347
+    ]
+  ],
+  "covered_samples": {
+    "raw": 1062508,
+    "design": 0
+  },
+  "samples": 3566077
+}

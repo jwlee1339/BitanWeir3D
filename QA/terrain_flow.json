@@ -1,0 +1,167 @@
+{
+  "terrain": "bitan_5m_channel.tif",
+  "sha256": "3b7a030a53728a05798b4460a689008832d267089e37ad0a535824ef5478457b",
+  "cells": 78961,
+  "upstream_triangles": 9398,
+  "downstream_triangles": 7165,
+  "cases": [
+    5,
+    6
+  ],
+  "frames_per_case": 101,
+  "local_xy_m": {
+    "A": [
+      108,
+      -40
+    ],
+    "B": [
+      108,
+      59
+    ],
+    "C": [
+      80.7058,
+      127.4117
+    ]
+  },
+  "connected_y_m": [
+    [
+      -630,
+      0
+    ],
+    [
+      59,
+      735
+    ]
+  ],
+  "wet_dem_edges": [
+    "south",
+    "north"
+  ],
+  "tested_low_stages": 6,
+  "p02_sections": 12,
+  "auxiliary_sections": 15,
+  "extension_sections": 10,
+  "comparison": "Reference surface minus fitted DEM. Quasi-steady tailwater estimates per case.",
+  "snapshots": [
+    {
+      "case": 5,
+      "q_m3s": 104.7,
+      "progress": 0,
+      "angle_deg": 40,
+      "head_m": 13.63,
+      "A_surface_m": 13.6718,
+      "A_diff_m": 1.9961,
+      "B_diff_m": 2.2571,
+      "C_diff_m": 2.1518,
+      "apron_m": 6.930043,
+      "rs5532": [
+        6.842299,
+        1.09218
+      ],
+      "rs5131": [
+        6.099088,
+        1.310925
+      ]
+    },
+    {
+      "case": 5,
+      "q_m3s": 104.7,
+      "progress": 0.5,
+      "angle_deg": 20,
+      "head_m": 12.78,
+      "A_surface_m": 12.9127,
+      "A_diff_m": 1.2371,
+      "B_diff_m": 2.2571,
+      "C_diff_m": 2.1518,
+      "apron_m": 6.930043,
+      "rs5532": [
+        6.842299,
+        1.09218
+      ],
+      "rs5131": [
+        6.099088,
+        1.310925
+      ]
+    },
+    {
+      "case": 5,
+      "q_m3s": 104.7,
+      "progress": 1,
+      "angle_deg": 0,
+      "head_m": 11.93,
+      "A_surface_m": 12.1537,
+      "A_diff_m": 0.478,
+      "B_diff_m": 2.2571,
+      "C_diff_m": 2.1518,
+      "apron_m": 6.930043,
+      "rs5532": [
+        6.842299,
+        1.09218
+      ],
+      "rs5131": [
+        6.099088,
+        1.310925
+      ]
+    },
+    {
+      "case": 6,
+      "q_m3s": 91.58,
+      "progress": 0,
+      "angle_deg": 40,
+      "head_m": 13.58,
+      "A_surface_m": 13.6247,
+      "A_diff_m": 1.9491,
+      "B_diff_m": 2.1584,
+      "C_diff_m": 2.0586,
+      "apron_m": 6.831359,
+      "rs5532": [
+        6.749049,
+        1.047171
+      ],
+      "rs5131": [
+        6.012311,
+        1.273284
+      ]
+    },
+    {
+      "case": 6,
+      "q_m3s": 91.58,
+      "progress": 0.5,
+      "angle_deg": 20,
+      "head_m": 12.73,
+      "A_surface_m": 12.8627,
+      "A_diff_m": 1.1871,
+      "B_diff_m": 2.1584,
+      "C_diff_m": 2.0586,
+      "apron_m": 6.831359,
+      "rs5532": [
+        6.749049,
+        1.047171
+      ],
+      "rs5131": [
+        6.012311,
+        1.273284
+      ]
+    },
+    {
+      "case": 6,
+      "q_m3s": 91.58,
+      "progress": 1,
+      "angle_deg": 0,
+      "head_m": 11.88,
+      "A_surface_m": 12.1007,
+      "A_diff_m": 0.4251,
+      "B_diff_m": 2.1584,
+      "C_diff_m": 2.0586,
+      "apron_m": 6.831359,
+      "rs5532": [
+        6.749049,
+        1.047171
+      ],
+      "rs5131": [
+        6.012311,
+        1.273284
+      ]
+    }
+  ]
+}

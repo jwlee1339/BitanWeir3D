@@ -1,0 +1,26 @@
+{
+  "status": "Projection formula check only, not surveyed accuracy",
+  "assumed_CRS": "EPSG:3826",
+  "photo2_zoom": 17,
+  "grid_samples": 78961,
+  "max_projection_residual_m": 0.017880521017989676,
+  "unchanged_input_cells_in_C": 663,
+  "p02_interpolated_samples": [
+    {
+      "rs": "4898.36",
+      "E_m": 303732.1206028923,
+      "N_m": 2762281.5996236107,
+      "p02_interp_EL_m": 3.684000015258789,
+      "DEM_EL_m": 5.317752110043038,
+      "DEM_minus_P02_m": 1.6337520947842492
+    },
+    {
+      "rs": "4859.59",
+      "E_m": 303677.6850895734,
+      "N_m": 2762278.6261003534,
+      "p02_interp_EL_m": 6.9120001792907715,
+      "DEM_EL_m": 4.679837397603808,
+      "DEM_minus_P02_m": -2.232162781686964
+    }
+  ]
+}

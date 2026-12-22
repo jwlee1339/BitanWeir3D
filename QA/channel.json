@@ -1,0 +1,150 @@
+{
+  "terrain": "bitan_5m_channel.tif",
+  "sha256": "3b7a030a53728a05798b4460a689008832d267089e37ad0a535824ef5478457b",
+  "design_sha256": "7b0b25436fb63378795fe0f151ca80b8af60d8284235d903409591019126f5ac",
+  "sections": {
+    "6092": {
+      "low_xyz_m": [
+        44.15,
+        -421.4821,
+        10.98
+      ],
+      "gradient": -0.4409456935333188,
+      "intercept_m": -402.0143262785931,
+      "design_mae_m": 0.797,
+      "channel_mae_m": 0.041,
+      "mesh_min_m": 11.032
+    },
+    "5691": {
+      "low_xyz_m": [
+        117.2895,
+        -27.1732,
+        11.57
+      ],
+      "gradient": 0.0017284081083120838,
+      "intercept_m": -27.375928915577568,
+      "design_mae_m": 1.036,
+      "channel_mae_m": 0.18,
+      "mesh_min_m": 11.574
+    },
+    "5532": {
+      "low_xyz_m": [
+        80.7058,
+        127.4117,
+        4.53
+      ],
+      "gradient": -0.013669092460879315,
+      "intercept_m": 128.5148545934288,
+      "design_mae_m": 0.862,
+      "channel_mae_m": 0.026,
+      "mesh_min_m": 4.554
+    },
+    "5131": {
+      "low_xyz_m": [
+        54.6453,
+        527.6432,
+        4.51
+      ],
+      "gradient": 0.36257489366471696,
+      "intercept_m": 507.83015042760496,
+      "design_mae_m": 0.253,
+      "channel_mae_m": 0.024,
+      "mesh_min_m": 4.562
+    }
+  },
+  "tail_axis_yx_m": [
+    [
+      62,
+      97
+    ],
+    [
+      127.41167892016648,
+      80.70584615764187
+    ],
+    [
+      150,
+      81.51
+    ],
+    [
+      170,
+      85.02
+    ],
+    [
+      190,
+      89.8
+    ],
+    [
+      210,
+      94.55
+    ],
+    [
+      230,
+      97.96
+    ],
+    [
+      250,
+      95.75
+    ],
+    [
+      270,
+      92.68
+    ],
+    [
+      290,
+      90.4
+    ],
+    [
+      310,
+      90.15
+    ],
+    [
+      330,
+      89.62
+    ],
+    [
+      350,
+      88.83
+    ],
+    [
+      370,
+      89.51
+    ],
+    [
+      390,
+      88.6
+    ],
+    [
+      410,
+      83.45
+    ],
+    [
+      430,
+      73.17
+    ],
+    [
+      450,
+      63.86
+    ],
+    [
+      470,
+      57.98
+    ],
+    [
+      490,
+      56.82
+    ],
+    [
+      527.6431629019927,
+      54.64529624246245
+    ]
+  ],
+  "cut_cells": 3073,
+  "fill_cells": 2510,
+  "max_cut_m": 2.829,
+  "max_fill_m": 2.115,
+  "notes": [
+    "5 m triangular mesh; vertical datum unverified. Not surveyed bathymetry.",
+    "MAE sampled every 0.5 local X m on profile below EL 13.0 upstream, 6.25 downstream.",
+    "Assumed approach, apron outlet and right bank confluence. No fill over the design."
+  ]
+}

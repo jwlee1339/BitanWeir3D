@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "blend": "8981b4e4912f0681a8e0b08d31d0c902c7362d76f72b01ba42474a88c9fa70fe",
+    "glb": "b159d0f7ec9e83a074e6706048cdc2b9934477355c463b2208d36fd016b13a14"
+  },
+  "objects": 566,
+  "meshes": 551,
+  "triangles": 163832,
+  "max_origin_or_bounds_difference_m": 9.5367431640625e-07,
+  "poses": 65,
+  "outlet_clear_rays": 87
+}
